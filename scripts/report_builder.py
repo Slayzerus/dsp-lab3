@@ -21,7 +21,7 @@ MONO = "Consolas"
 LOGO = Path(__file__).parent / "assets" / "ubb_logo.png"
 
 FACULTY = "Wydział Budowy Maszyn i Informatyki"
-TEACHER = "prof. dr hab. Vasyl Martsenyuk"
+TEACHER = "dr inż. Halyna Nahorniak"
 STUDENT = ("Radosław Skrzypczyński", "Nr albumu: 29429", "Informatyka, studia II stopnia (magisterskie)",
            "Studia niestacjonarne (zaoczne)", "Rok akademicki 2026/2027, semestr 1, grupa 2")
 

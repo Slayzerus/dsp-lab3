@@ -1,6 +1,6 @@
 # DSP Lab 3 – FIR, IIR and adaptive LMS filtering for noise reduction
 
-Digital Signal Processing (prof. dr hab. Vasyl Martsenyuk), UBB — Radosław Skrzypczyński, Informatyka II st., Gr. 2. Own variant: **7**; all 16 variants are computed.
+Digital Signal Processing (dr inż. Halyna Nahorniak; course materials: prof. dr hab. Vasyl Martsenyuk), UBB — Radosław Skrzypczyński, Informatyka II st., Gr. 2. Own variant: **7**; all 16 variants are computed.
 
 **Task:** implement an FIR filter, an IIR filter and an adaptive LMS filter with the parameters of the variant,
 apply them to a noisy sinusoidal signal and observe the noise reduction. All 16 variants of the instructions are
