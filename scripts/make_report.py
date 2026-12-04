@@ -4,7 +4,6 @@ Usage:  py -3.14 -X utf8 scripts/make_report.py [path/to/DSP_TemplateReport.docx
 Run after the notebook has been executed: the numbers come from results/*.csv, the figures from figures/.
 """
 import sys
-from datetime import date
 from pathlib import Path
 
 import pandas as pd
@@ -16,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 FIG = ROOT / "figures"
 TEMPLATE = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT.parents[1] / "Lab3" / "DSP_TemplateReport.docx"
 REPO = "https://github.com/Slayzerus/dsp-lab3"
+DATE = "21.11.2026"        # day the exercise was carried out (notebook executed); kept when the report is regenerated
 
 SUM = pd.read_csv(ROOT / "results" / "summary.csv", index_col=0, encoding="utf-8")
 INP = pd.read_csv(ROOT / "results" / "input.csv", index_col=0, encoding="utf-8").iloc[:, 0]
@@ -42,10 +42,10 @@ def d1(v):
     return f"{v:+.1f}" if abs(v) >= 0.05 else "0.0"
 
 
-rep = Report(TEMPLATE, lab=3, date=date.today().strftime("%d.%m.%Y"),
+rep = Report(TEMPLATE, lab=3, date=DATE,
              topic="Digital filter design and analysis (FIR and IIR filters) and adaptive LMS filtering for noise "
                    "reduction",
-             variant="wszystkie (1–16)")
+             variant="7 (obliczono też wszystkie warianty 1–16)", variant_label="Wariant")
 
 # 1 ---------------------------------------------------------------------------------------------------------------
 rep.heading("1. Problem statement")
@@ -138,6 +138,30 @@ rep.para("The repository contains the notebook (Lab3_Filtering.ipynb) with one f
 
 # 4 ---------------------------------------------------------------------------------------------------------------
 rep.heading("4. Outcomes")
+V7 = SUM.loc[7]
+rep.subheading("Own variant 7")
+rep.para("Variant 7: FIR b = {1, −1, 0.5}; IIR b = {0.3, 0.4}, a = {1, −0.5, 0.2}; LMS μ = 0.05, M = 4. "
+         f"Input: SNR re s = {SNR_IN:.1f} dB.")
+rep.bullets([
+    "**FIR:** a high-pass filter – |H| = 0.5 (−6 dB) at DC and 2.5 (+8 dB) at fₛ/2, "
+    f"|H(f₀)| = {V7['FIR |H(f₀)|']:.2f}. It attenuates the 5 Hz signal more than the noise: "
+    f"ΔSNR = {V7['FIR ΔSNR [dB]']:.1f} dB, output SNR re s = {V7['FIR SNR re s [dB]']:.1f} dB, i.e. worse "
+    "than the input. This coefficient set is not suitable for noise reduction.",
+    f"**IIR:** a low-pass filter with unity gain at DC (|H(f₀)| = {V7['IIR |H(f₀)|']:.2f}); poles "
+    f"0.25 ± 0.37j, |p| = {V7['IIR max|p|']:.2f} < 1, so the filter is stable; zero at −4/3. "
+    f"ΔSNR = +{V7['IIR ΔSNR [dB]']:.1f} dB, output SNR re s = {V7['IIR SNR re s [dB]']:.1f} dB "
+    f"(+{V7['IIR SNR re s [dB]'] - SNR_IN:.1f} dB). The gain at f₀ is already 1, so gain correction "
+    "changes nothing.",
+    f"**LMS:** μ = 0.05 is far below μ_max = 2/λ_max = {V7['LMS mu_max']:.2f}, so the filter converges "
+    f"stably; output SNR re s = {V7['LMS SNR re s [dB]']:.1f} dB "
+    f"(+{V7['LMS SNR re s [dB]'] - SNR_IN:.1f} dB) – the best of the three filters of variant 7, with an "
+    f"MSE at the level of the Wiener solution (ratio {V7['LMS / Wiener MSE']:.2f}).",
+], size=11)
+rep.figure(FIG / "fig08_variant_07.png",
+           "Own variant 7: the high-pass FIR {1, −1, 0.5} amplifies the noise, the IIR low-pass (poles inside the "
+           "unit circle) and the LMS filter reduce it; bottom: magnitude responses, IIR poles/zeros, LMS learning "
+           "curve", 16.0)
+rep.subheading("All variants")
 rep.para("Results for all 16 variants (ΔSNR: gain-independent improvement; SNR re s: direct comparison with the "
          f"clean signal, input {SNR_IN:.2f} dB; values in dB):")
 rows = []

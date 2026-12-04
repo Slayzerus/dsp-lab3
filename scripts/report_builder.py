@@ -27,7 +27,7 @@ STUDENT = ("Radosław Skrzypczyński", "Nr indeksu: 29429", "Informatyka, studia
 
 
 class Report:
-    def __init__(self, template, *, lab, date, topic, variant, course="Digital Signal Processing",
+    def __init__(self, template, *, lab, date, topic, variant, variant_label="Warianty", course="Digital Signal Processing",
                  teacher=TEACHER, student=STUDENT, faculty=FACULTY, logo=LOGO):
         self.doc = docx.Document(template)
         self.fig_no = 0
@@ -36,7 +36,7 @@ class Report:
         for el in list(body):                       # keep only the section properties of the template
             if el.tag != qn("w:sectPr"):
                 body.remove(el)
-        self._title_page(lab, date, topic, variant, course, teacher, student, faculty, logo)
+        self._title_page(lab, date, topic, variant, variant_label, course, teacher, student, faculty, logo)
 
     def _tline(self, text, size, bold=False, align=WD_ALIGN_PARAGRAPH.CENTER, before=0, after=4):
         par = self.doc.add_paragraph()
@@ -49,7 +49,7 @@ class Report:
             r._element.rPr.rFonts.set(qn("w:cs"), TITLE_FONT)
         return par
 
-    def _title_page(self, lab, date, topic, variant, course, teacher, student, faculty, logo):
+    def _title_page(self, lab, date, topic, variant, variant_label, course, teacher, student, faculty, logo):
         """University title page modelled on the UBB report layout."""
         par = self.doc.add_paragraph()
         par.alignment = WD_ALIGN_PARAGRAPH.CENTER
@@ -62,7 +62,7 @@ class Report:
         left = WD_ALIGN_PARAGRAPH.LEFT
         self._tline(f"Data wykonania ćwiczenia: {date}", 16, align=left, before=28)
         self._tline(f"Prowadzący: {teacher}", 16, align=left)
-        self._tline(f"Warianty: {variant}", 16, align=left)
+        self._tline(f"{variant_label}: {variant}", 16, align=left)
         # student block: one frame anchored to the bottom margin, independent of the length of the topic
         for line in student:
             par = self._tline(line, 16, align=left, after=6)
