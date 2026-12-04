@@ -22,8 +22,8 @@ LOGO = Path(__file__).parent / "assets" / "ubb_logo.png"
 
 FACULTY = "Wydział Budowy Maszyn i Informatyki"
 TEACHER = "prof. dr hab. Vasyl Martsenyuk"
-STUDENT = ("Radosław Skrzypczyński", "Nr indeksu: 29429", "Informatyka, studia II stopnia, niestacjonarne",
-           "1 semestr, grupa 2")
+STUDENT = ("Radosław Skrzypczyński", "Nr albumu: 29429", "Informatyka, studia II stopnia (magisterskie)",
+           "Studia niestacjonarne (zaoczne)", "Rok akademicki 2026/2027, semestr 1, grupa 2")
 
 
 class Report:
